@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 320px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+    }
+    h2 {
+      margin: 0 0 16px 0;
+      font-size: 18px;
+      color: #333;
+    }
+    
+    .picker-area {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 16px;
+      cursor: crosshair;
+    }
+    .picker-area:hover {
+      opacity: 0.9;
+    }
+    .picker-area .icon {
+      font-size: 48px;
+    }
+    .picker-area .text {
+      color: white;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    
+    .color-preview {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .color-box {
+      flex: 1;
+      height: 80px;
+      border-radius: 8px;
+      border: 1px solid #eee;
+    }
+    
+    .color-codes {
+      margin-bottom: 16px;
+    }
+    .code-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .code-label {
+      width: 50px;
+      font-size: 12px;
+      color: #666;
+    }
+    .code-input {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+    .copy-btn {
+      padding: 6px 12px;
+      background: #f1f3f4;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .copy-btn:hover { background: #e8eaed; }
+    .copy-btn.copied { background: #27ae60; color: white; }
+    
+    .history {
+      margin-top: 16px;
+    }
+    .history-title {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+    .history-colors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .history-color {
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid #eee;
+    }
+    .history-color:hover {
+      transform: scale(1.1);
+    }
+    
+    button.primary {
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    button.primary:hover { background: #5a6fd6; }
+    
+    button.secondary {
+      width: 100%;
+      padding: 10px;
+      background: #f1f3f4;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.secondary:hover { background: #e8eaed; }
+  </style>
+</head>
+<body>
+  <h2>🎨 Color Picker Pro</h2>
+  
+  <div class="picker-area" id="picker-area">
+    <div class="icon">🎯</div>
+    <div class="text">Click to pick color from page</div>
+  </div>
+  
+  <div class="color-preview">
+    <div class="color-box" id="color-box" style="background: #667eea"></div>
+  </div>
+  
+  <div class="color-codes">
+    <div class="code-row">
+      <span class="code-label">HEX</span>
+      <input class="code-input" id="hex-input" value="#667eea" readonly>
+      <button class="copy-btn" onclick="copyCode('hex')">Copy</button>
+    </div>
+    <div class="code-row">
+      <span class="code-label">RGB</span>
+      <input class="code-input" id="rgb-input" value="rgb(102, 126, 234)" readonly>
+      <button class="copy-btn" onclick="copyCode('rgb')">Copy</button>
+    </div>
+    <div class="code-row">
+      <span class="code-label">HSL</span>
+      <input class="code-input" id="hsl-input" value="hsl(229, 76%, 66%)" readonly>
+      <button class="copy-btn" onclick="copyCode('hsl')">Copy</button>
+    </div>
+  </div>
+  
+  <button class="primary" id="pick-btn">
+    🎯 Pick Color from Page
+  </button>
+  
+  <button class="secondary" onclick="clearHistory()">
+    🗑️ Clear History
+  </button>
+  
+  <div class="history">
+    <div class="history-title">Recent Colors</div>
+    <div class="history-colors" id="history-colors"></div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
